@@ -30,6 +30,7 @@ FROM tablename
 [GROUP BY field1,field2,……fieldn -- 要进行分类聚合的字段
 [WITH ROLLUP]] -- 是否对分类聚合后的结果进行再汇总
 [HAVING where_contition] -- 对分类后的结果再进行条件过滤
+
    having 和 where 的区别在于 having 是对聚合后的结果进行条件的过滤，而 where 是在聚
 合前就对记录进行过滤，如果逻辑允许，我们尽可能用 where 先过滤记录，这样因为结果
 集减小，将对聚合的效率大大提高，最后再根据逻辑看是否用 having 进行再过滤。
