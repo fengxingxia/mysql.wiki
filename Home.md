@@ -40,7 +40,7 @@ FROM tablename
 
 4. 子查询与连接之间的转换：Mysql4.1以前不支持子查询，需要用表连接来实现子查询的功能；连接在很多情况下用于优化子查询
 
-#### DCL语句
+### DCL语句
 用来管理系统中的对象权限时所使用
 
 授权：grant insert,select on db1.* to 'user1'@'localhost' identified by '123456';
