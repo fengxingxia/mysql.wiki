@@ -1,4 +1,4 @@
-####在安装完mysql之后，系统会自动创建以下几个库：
+#### 在安装完mysql之后，系统会自动创建以下几个库：
 1. information_schema：主要存储了系统中的一些数据库对象信息。比如用户表信息、列信
 息、权限信息、字符集信息、分区信息等。
 2. cluster：存储了系统的集群信息。
@@ -21,5 +21,5 @@ alter table mytable change my_old_filed my_new_field varchar(16);
 alter table tablename rename [TO] new_tablename
 
 ### DML
-Mysql可以一次插入多条记录：insert into tablename(field1, field2) values ('a', 'b'), ('c', 'd')多条记录之间使用逗号分隔开
-删除多个表的数据：delete t1, t2 from t1, t2 [WHERE CONDITION]
+1. Mysql可以一次插入多条记录：insert into tablename(field1, field2) values ('a', 'b'), ('c', 'd')多条记录之间使用逗号分隔开
+2. 删除多个表的数据：delete t1, t2 from t1, t2 [WHERE CONDITION]
