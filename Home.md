@@ -25,7 +25,7 @@ alter table tablename rename [TO] new_tablename
 2. 删除多个表的数据：delete t1, t2 from t1, t2 [WHERE CONDITION]
 3. 查询
 SELECT [field1,field2,……fieldn] fun_name  -- 聚合操作
-\nFROM tablename
+\\nFROM tablename
 \n[WHERE where_contition]   -- 条件过滤
 \n[GROUP BY field1,field2,……fieldn -- 要进行分类聚合的字段
 \n[WITH ROLLUP]] -- 是否对分类聚合后的结果进行再汇总
