@@ -31,9 +31,17 @@ FROM tablename
 [WITH ROLLUP]] 
 [HAVING where_contition] 
 
-其中：[WITH ROLLUP]]表示是否对分类聚合后的结果进行再汇总
+   其中：[WITH ROLLUP]]表示是否对分类聚合后的结果进行再汇总
 [HAVING where_contition]表示对分类后的结果再进行条件过滤
 
    having 和 where 的区别在于 having 是对聚合后的结果进行条件的过滤，而 where 是在聚
 合前就对记录进行过滤，如果逻辑允许，我们尽可能用 where 先过滤记录，这样因为结果
 集减小，将对聚合的效率大大提高，最后再根据逻辑看是否用 having 进行再过滤。
+
+4. 子查询与连接之间的转换：Mysql4.1以前不支持子查询，需要用表连接来实现子查询的功能；连接在很多情况下用于优化子查询
+
+#### DCL语句
+用来管理系统中的对象权限时所使用
+授权：grant insert,select on db1.* to 'user1'@'localhost' identified by '123456';
+收回权限：revoke insert on db1.* to 'user1'@'localhost' 
+
