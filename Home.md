@@ -24,12 +24,15 @@ alter table tablename rename [TO] new_tablename
 1. Mysql可以一次插入多条记录：insert into tablename(field1, field2) values ('a', 'b'), ('c', 'd')多条记录之间使用逗号分隔开
 2. 删除多个表的数据：delete t1, t2 from t1, t2 [WHERE CONDITION]
 3. 查询
-SELECT [field1,field2,……fieldn] fun_name  -- 聚合操作
-\\nFROM tablename
-\n[WHERE where_contition]   -- 条件过滤
-\n[GROUP BY field1,field2,……fieldn -- 要进行分类聚合的字段
-\n[WITH ROLLUP]] -- 是否对分类聚合后的结果进行再汇总
-\n[HAVING where_contition] -- 对分类后的结果再进行条件过滤
+SELECT [field1,field2,……fieldn] fun_name  
+FROM tablename
+[WHERE where_contition]   
+[GROUP BY field1,field2,……fieldn
+[WITH ROLLUP]] 
+[HAVING where_contition] 
+
+其中：[WITH ROLLUP]]表示是否对分类聚合后的结果进行再汇总
+[HAVING where_contition]表示对分类后的结果再进行条件过滤
 
    having 和 where 的区别在于 having 是对聚合后的结果进行条件的过滤，而 where 是在聚
 合前就对记录进行过滤，如果逻辑允许，我们尽可能用 where 先过滤记录，这样因为结果
