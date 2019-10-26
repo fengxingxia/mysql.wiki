@@ -42,6 +42,8 @@ FROM tablename
 
 #### DCL语句
 用来管理系统中的对象权限时所使用
+
 授权：grant insert,select on db1.* to 'user1'@'localhost' identified by '123456';
+
 收回权限：revoke insert on db1.* to 'user1'@'localhost' 
 
