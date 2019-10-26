@@ -1,6 +1,25 @@
-在安装完mysql之后，系统会自动创建以下几个库：
+####在安装完mysql之后，系统会自动创建以下几个库：
 1. information_schema：主要存储了系统中的一些数据库对象信息。比如用户表信息、列信
 息、权限信息、字符集信息、分区信息等。
 2. cluster：存储了系统的集群信息。
 3. mysql：存储了系统的用户权限信息。
 4. test：系统自动创建的测试数据库，任何用户都可以使用。
+### DDL
+#### 查看表定义信息
+desc mytable;
+#### 查看表的创建语句
+show create table mytable \G;   -- 添加\G是为了使用竖排打印的方式，方便阅读 
+#### 修改表字段类型
+alter table tablename modify [COLUMN] column_definition [FIRST|AFTER col_name]
+alter table mytable modify my_field varchar(200);
+#### 修改字段名
+alter table tablename change [COLUMN] old_filed_name column_definition [FIRST|AFTER col_name]
+alter table mytable change my_old_filed my_new_field varchar(16);
+#### 修改字段顺序
+在ADD、MODIFY、CHANGE中都有一个可选的选项[FIRST|AFTER col_name]，可以通过这个选项来改变字段的顺序
+#### 修改表名
+alter table tablename rename [TO] new_tablename
+
+### DML
+Mysql可以一次插入多条记录：insert into tablename(field1, field2) values ('a', 'b'), ('c', 'd')多条记录之间使用逗号分隔开
+删除多个表的数据：delete t1, t2 from t1, t2 [WHERE CONDITION]
